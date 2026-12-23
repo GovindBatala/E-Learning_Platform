@@ -83,10 +83,11 @@ body {
 
 #t1 {
     font-family: 'Times New Roman', serif;
-    font-weight: 100;
-    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-    text-align: center;
-    padding: 8px 20px 0;
+    font-weight: 400;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    text-align: left;
+    color: #333333;
+    padding: 4px 0 12px;
 }
 
 /* Page Sections */
