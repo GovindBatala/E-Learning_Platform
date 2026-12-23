@@ -1,20 +1,28 @@
 document.addEventListener("DOMContentLoaded", function () {
-    document.getElementById("contact").addEventListener("input", validateContact);
-    document.getElementById("email").addEventListener("input", validateEmail);
-    document.getElementById("fname").addEventListener("input", validateName);
-    document.getElementById("contactForm").addEventListener("submit", validateForm);
-    
-    // Add test button
-    let testButton = document.createElement("button");
+    const contactForm = document.getElementById("contactForm");
+    if (!contactForm) return;
+
+    const contactInput = document.getElementById("contact");
+    const emailInput = document.getElementById("email");
+    const nameInput = document.getElementById("fname");
+
+    if (contactInput) contactInput.addEventListener("input", validateContact);
+    if (emailInput) emailInput.addEventListener("input", validateEmail);
+    if (nameInput) nameInput.addEventListener("input", validateName);
+    contactForm.addEventListener("submit", validateForm);
+
+    const testButton = document.createElement("button");
+    testButton.type = "button";
     testButton.textContent = "Run Tests";
-    testButton.style.marginTop = "10px";
+    testButton.className = "test-btn";
     testButton.addEventListener("click", testValidationFunctions);
-    document.body.appendChild(testButton);
+    contactForm.insertAdjacentElement("afterend", testButton);
 });
 
 function validateContact() {
-    let contactInput = document.getElementById("contact");
-    let contactError = document.getElementById("contactError");
+    const contactInput = document.getElementById("contact");
+    const contactError = document.getElementById("contactError");
+    if (!contactInput || !contactError) return;
 
     if (/[a-zA-Z]/.test(contactInput.value)) {
         contactError.style.display = "block";
@@ -26,8 +34,9 @@ function validateContact() {
 }
 
 function validateEmail() {
-    let emailInput = document.getElementById("email");
-    let emailError = document.getElementById("emailError");
+    const emailInput = document.getElementById("email");
+    const emailError = document.getElementById("emailError");
+    if (!emailInput || !emailError) return;
 
     if (/^\S+@gmail\.com$/.test(emailInput.value)) {
         emailError.style.display = "none";
@@ -39,11 +48,13 @@ function validateEmail() {
 }
 
 function validateName() {
-    let nameInput = document.getElementById("fname");
-    let nameError = document.getElementById("nameError");
+    const nameInput = document.getElementById("fname");
+    const nameError = document.getElementById("nameError");
+    if (!nameInput || !nameError) return;
 
-    if (/^[a-zA-Z ]{1,50}$/.test(nameInput.value.trim())) {
-        let spaceCount = (nameInput.value.match(/ /g) || []).length;
+    const trimmed = nameInput.value.trim();
+    if (/^[a-zA-Z ]{1,50}$/.test(trimmed)) {
+        const spaceCount = (trimmed.match(/ /g) || []).length;
         if (spaceCount >= 1 && spaceCount <= 3) {
             nameError.style.display = "none";
             console.log("Test Passed: Valid full name");
@@ -62,8 +73,8 @@ function validateForm(event) {
     validateEmail();
     validateName();
 
-    let errors = document.querySelectorAll(".error");
-    for (let error of errors) {
+    const errors = document.querySelectorAll(".error");
+    for (const error of errors) {
         if (error.style.display === "block") {
             event.preventDefault();
             console.log("Form Submission Blocked: Errors Found");
@@ -71,4 +82,27 @@ function validateForm(event) {
         }
     }
     console.log("Form Submitted Successfully");
+}
+
+function testValidationFunctions() {
+    const nameInput = document.getElementById("fname");
+    const contactInput = document.getElementById("contact");
+    const emailInput = document.getElementById("email");
+
+    const prev = {
+        name: nameInput.value,
+        contact: contactInput.value,
+        email: emailInput.value
+    };
+
+    nameInput.value = "Govind Batala";
+    contactInput.value = "9848613800";
+    emailInput.value = "student@gmail.com";
+    validateName();
+    validateContact();
+    validateEmail();
+
+    nameInput.value = prev.name;
+    contactInput.value = prev.contact;
+    emailInput.value = prev.email;
 }
